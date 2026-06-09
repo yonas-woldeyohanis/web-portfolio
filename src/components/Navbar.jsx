@@ -43,10 +43,8 @@ export default function Navbar() {
             {/* Logo */}
             <Link to="/" className="flex items-center gap-3 group">
               <div className="relative">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-electric to-teal-cyber flex items-center justify-center text-white font-display font-bold text-sm shadow-[0_0_16px_rgba(99,102,241,0.5)] group-hover:shadow-[0_0_24px_rgba(99,102,241,0.7)] transition-all duration-300">
-                  YW
-                </div>
-                <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-lime-glow rounded-full border-2 border-space animate-pulse" />
+                <img src="/image.png" alt="Yonas W." className="w-10 h-10 rounded-full object-cover shadow-[0_0_16px_rgba(99,102,241,0.5)] group-hover:shadow-[0_0_24px_rgba(99,102,241,0.7)] transition-all duration-300 border border-white/10" />
+                <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-lime-glow rounded-full border-[2.5px] border-space animate-pulse" />
               </div>
               <div className="hidden sm:block">
                 <span className="font-display font-bold text-white text-sm leading-none block">Yonas W.</span>
