@@ -7,6 +7,7 @@ import BotStudio from './pages/BotStudio'
 import AnalyticsEngine from './pages/AnalyticsEngine'
 import FullStackServices from './pages/FullStackServices'
 import Contact from './pages/Contact'
+import Skills from './pages/Skills'
 
 function AnimatedRoutes() {
   const location = useLocation()
@@ -18,6 +19,7 @@ function AnimatedRoutes() {
         <Route path="/bot-studio" element={<BotStudio />} />
         <Route path="/analytics" element={<AnalyticsEngine />} />
         <Route path="/services" element={<FullStackServices />} />
+        <Route path="/skills" element={<Skills />} />
         <Route path="/contact" element={<Contact />} />
       </Routes>
     </AnimatePresence>

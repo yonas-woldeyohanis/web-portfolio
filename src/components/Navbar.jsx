@@ -1,13 +1,14 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, Code2, Zap, BarChart3, Layers, Mail } from 'lucide-react'
+import { Menu, X, Code2, Zap, BarChart3, Layers, Mail, Cpu } from 'lucide-react'
 
 const navLinks = [
   { path: '/', label: 'Home', icon: Layers },
   { path: '/bot-studio', label: 'Bot Studio', icon: Zap },
   { path: '/analytics', label: 'ML Engine', icon: BarChart3 },
   { path: '/services', label: 'Services', icon: Code2 },
+  { path: '/skills', label: 'Skills', icon: Cpu },
   { path: '/contact', label: 'Contact', icon: Mail },
 ]
 

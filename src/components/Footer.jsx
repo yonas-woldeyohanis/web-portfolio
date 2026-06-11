@@ -76,7 +76,7 @@ export default function Footer() {
 
         <div className="mt-10 pt-6 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-white/25 text-xs font-mono">
-            © 2025 Yonas Weldeyohannes. All rights reserved.
+            © 2026 Yonas Weldeyohannes. All rights reserved.
           </p>
           <div className="flex items-center gap-1">
             <span className="w-2 h-2 rounded-full bg-lime-glow animate-pulse" />

@@ -271,3 +271,58 @@ export function ContactBackground() {
     </div>
   )
 }
+
+export function SkillsBackground() {
+  const { x, y } = useMousePosition()
+  
+  const xBack = useTransform(x, [-1, 1], [-40, 40])
+  const yBack = useTransform(y, [-1, 1], [-40, 40])
+  const xFront = useTransform(x, [-1, 1], [80, -80])
+  const yFront = useTransform(y, [-1, 1], [80, -80])
+
+  return (
+    <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 bg-space">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-indigo-electric/10 via-space to-space" />
+      
+      {/* Floating abstract code/bracket shapes */}
+      <motion.div
+        style={{ x: xBack, y: yBack }}
+        className="absolute top-[10%] left-[10%]"
+      >
+        <motion.div
+          animate={{ rotate: 360, scale: [1, 1.1, 1] }}
+          transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
+          className="w-40 h-40 border-[2px] border-indigo-electric/20 rounded-[40%] flex items-center justify-center"
+        >
+          <div className="w-20 h-20 border-[2px] border-teal-cyber/20 rounded-[40%] animate-[spin_10s_linear_reverse_infinite]" />
+        </motion.div>
+      </motion.div>
+
+      <motion.div
+        style={{ x: xFront, y: yFront }}
+        className="absolute bottom-[20%] right-[10%]"
+      >
+        <motion.div
+          animate={{ y: [-30, 30, -30], x: [20, -20, 20] }}
+          transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
+          className="w-64 h-64 border border-lime-glow/10 rounded-full flex items-center justify-center relative shadow-[0_0_50px_rgba(34,197,94,0.1)]"
+        >
+           <div className="absolute w-full h-[1px] bg-gradient-to-r from-transparent via-lime-glow/30 to-transparent rotate-45" />
+           <div className="absolute w-full h-[1px] bg-gradient-to-r from-transparent via-lime-glow/30 to-transparent -rotate-45" />
+        </motion.div>
+      </motion.div>
+
+      {/* Cyber Grid */}
+      <motion.div
+        className="absolute inset-[-10%] opacity-[0.1]"
+        style={{
+          x: useTransform(x, [-1, 1], [-20, 20]),
+          y: useTransform(y, [-1, 1], [-20, 20]),
+          backgroundImage: 'linear-gradient(rgba(20,184,166,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(20,184,166,0.5) 1px, transparent 1px)',
+          backgroundSize: '40px 40px',
+        }}
+      />
+    </div>
+  )
+}
+

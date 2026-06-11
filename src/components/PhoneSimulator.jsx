@@ -60,7 +60,7 @@ export default function PhoneSimulator() {
   const [rsvpCount, setRsvpCount] = useState(127)
   const [accepted, setAccepted] = useState(false)
   const [isTyping, setIsTyping] = useState(false)
-  const chatContainerRef = useRef(null)
+  const chatEndRef = useRef(null)
   const config = BOT_CONFIGS[activeBot]
 
   useEffect(() => {
@@ -84,12 +84,7 @@ export default function PhoneSimulator() {
   }, [activeBot])
 
   useEffect(() => {
-    if (chatContainerRef.current) {
-      chatContainerRef.current.scrollTo({
-        top: chatContainerRef.current.scrollHeight,
-        behavior: 'smooth'
-      })
-    }
+    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [messages, isTyping])
 
   const handleAction = (action, idx) => {
@@ -148,11 +143,10 @@ export default function PhoneSimulator() {
             <button
               key={key}
               onClick={() => setActiveBot(key)}
-              className={`relative flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-display font-semibold transition-all duration-300 ${
-                activeBot === key
+              className={`relative flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-display font-semibold transition-all duration-300 ${activeBot === key
                   ? 'text-white'
                   : 'text-white/40 hover:text-white/70'
-              }`}
+                }`}
             >
               {activeBot === key && (
                 <motion.div
@@ -231,7 +225,7 @@ export default function PhoneSimulator() {
             )}
 
             {/* Chat messages */}
-            <div ref={chatContainerRef} className="flex-1 overflow-y-auto p-3 flex flex-col gap-2.5 scrollbar-hide" style={{ scrollbarWidth: 'none' }}>
+            <div className="flex-1 overflow-y-auto p-3 flex flex-col gap-2.5 scrollbar-hide" style={{ scrollbarWidth: 'none' }}>
               <AnimatePresence initial={false}>
                 {messages.map((msg, i) => (
                   <motion.div
@@ -264,6 +258,7 @@ export default function PhoneSimulator() {
                   </motion.div>
                 )}
               </AnimatePresence>
+              <div ref={chatEndRef} />
             </div>
 
             {/* Action buttons */}
